@@ -167,7 +167,6 @@ Browser (React SPA)            Django REST API               SQLite DB
 ```
 Multivariate-AgroClimatic-Forcasting-Framework/
 |
-|-- punjab_agroclimatic_2015_2024.csv   <- Sample dataset (121 rows, 2015-2025)
 |-- generate_dataset.py                 <- Script that generated the CSV
 |-- .gitignore
 |-- README.md
@@ -317,25 +316,6 @@ The multiple regression model is re-fitted per request and uses `statsmodels.get
 - **Pearson Correlation Matrix:** computed via `pandas.DataFrame.corr()`.
 - **Tukey Box Plots:** whiskers at ±1.5 × IQR; points beyond the fence are classified as outliers.
 - **Time Series:** raw monthly data, subsampled to a maximum of 80 points for rendering performance.
-
----
-
-## Dataset
-
-The included sample dataset `punjab_agroclimatic_2015_2024.csv` simulates ten years of monthly agro-climatic observations for Punjab, Pakistan.
-
-| Column | Statistical Model | Approximate Range |
-|--------|-------------------|-------------------|
-| Month | Date index (YYYY-MM) | 2015-01 to 2025-01 |
-| Temperature_C | Seasonal sine wave + Normal noise | 5°C – 45°C |
-| Rainfall_mm | Gamma-distributed with monsoon peak | 0 – 400 mm |
-| Humidity_pct | Beta-scaled, seasonal shift | 20% – 98% |
-| WindSpeed_kmh | Weibull × 15 + 5 | 2 – 60 km/h |
-| CropYieldIndex | Weighted function of all four variables + noise | 10 – 100 |
-
-**Rows:** 121 monthly observations (January 2015 – January 2025)
-
-> You may substitute any CSV file containing real-world agro-climatic data. The column mapping interface allows assigning your actual column names to the T, R, H, W, and Y variables.
 
 ---
 
